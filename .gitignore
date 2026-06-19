@@ -1,0 +1,18 @@
+# Target build folder
+target/
+
+# Local portable maven downloaded by run.ps1
+maven/
+
+# IDE configurations
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+
+# OS specific files
+Thumbs.db
+Desktop.ini
+.DS_Store

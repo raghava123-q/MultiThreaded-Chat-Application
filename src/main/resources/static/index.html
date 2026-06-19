@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multithreaded Chat Room</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Auth Card Container -->
+        <div id="auth-card" class="auth-card">
+            
+            <!-- Login View -->
+            <div id="login-view" class="view-block">
+                <h2>Welcome Back</h2>
+                <p class="subtitle">Log in to enter the multithreaded chat room</p>
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" placeholder="Enter username" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter password">
+                </div>
+                <button id="btn-login" class="btn btn-primary">Login</button>
+                <div class="links">
+                    <a href="#" onclick="switchView('signup-view')">Create an Account</a>
+                    <a href="#" onclick="switchView('forgot-view')">Forgot Password?</a>
+                </div>
+            </div>
+
+            <!-- Signup View -->
+            <div id="signup-view" class="view-block hidden">
+                <h2>Create Account</h2>
+                <p class="subtitle">Join the real-time chat room today</p>
+                <div class="form-group">
+                    <label for="signup-username">Username</label>
+                    <input type="text" id="signup-username" placeholder="Alphanumeric, 3-15 chars" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" placeholder="Choose a secure password">
+                </div>
+                <button id="btn-signup" class="btn btn-primary">Sign Up</button>
+                <div class="links">
+                    <a href="#" onclick="switchView('login-view')">Already have an account? Log In</a>
+                </div>
+            </div>
+
+            <!-- Forgot Password View -->
+            <div id="forgot-view" class="view-block hidden">
+                <h2>Forgot Password</h2>
+                <p class="subtitle">Enter your username to receive a 6-digit OTP code</p>
+                <div class="form-group">
+                    <label for="forgot-username">Username</label>
+                    <input type="text" id="forgot-username" placeholder="Enter username" autocomplete="off">
+                </div>
+                <button id="btn-forgot" class="btn btn-primary">Send Reset OTP</button>
+                <div class="links">
+                    <a href="#" onclick="switchView('login-view')">Back to Login</a>
+                </div>
+            </div>
+
+            <!-- Reset Password View -->
+            <div id="reset-view" class="view-block hidden">
+                <h2>Reset Password</h2>
+                <p class="subtitle">Enter the OTP from the server log and choose a new password</p>
+                <div class="form-group">
+                    <label for="reset-username">Username</label>
+                    <input type="text" id="reset-username" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="reset-otp">6-Digit OTP</label>
+                    <input type="text" id="reset-otp" placeholder="Enter OTP code" maxlength="6" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="reset-password">New Password</label>
+                    <input type="password" id="reset-password" placeholder="Enter new password">
+                </div>
+                <button id="btn-reset" class="btn btn-primary">Update Password</button>
+                <div class="links">
+                    <a href="#" onclick="switchView('login-view')">Cancel & Login</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Chat Main Area Container -->
+        <div id="chat-container" class="chat-container hidden">
+            <!-- Header -->
+            <div class="chat-header">
+                <div class="brand">
+                    <div class="status-indicator online"></div>
+                    <h1>Multithreaded Chat Room</h1>
+                </div>
+                <div class="user-meta">
+                    <span>Logged in as: <strong id="current-user-tag">User</strong></span>
+                    <button id="btn-logout" class="btn btn-danger">Log Out</button>
+                </div>
+            </div>
+
+            <!-- Main Body -->
+            <div class="chat-body">
+                <!-- Chat Window Area -->
+                <div class="chat-main">
+                    <div id="chat-display" class="chat-display"></div>
+                    <div class="chat-input-bar">
+                        <input type="text" id="chat-input-message" placeholder="Type a message... (Use /msg user text for private chat)" autocomplete="off">
+                        <button id="btn-send-msg" class="btn btn-primary">Send</button>
+                    </div>
+                </div>
+
+                <!-- Online Users Sidebar -->
+                <div class="chat-sidebar">
+                    <h3>Online Users</h3>
+                    <div id="online-users-list" class="online-users-list">
+                        <!-- Dynamically filled -->
+                    </div>
+                    <div class="tip-box">
+                        <p>💡 Tip: Click on a username to send a private message.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Alert Notifications Popup -->
+    <div id="notification-toast" class="toast hidden"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
