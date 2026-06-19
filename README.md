@@ -1,3 +1,15 @@
+*COMPANY*: CODTECH IT SOLUTIONS
+
+*NAME*:KOTHAPALLI RAGHAVENDRA
+
+*INTERN ID*:CTIS9780
+
+*DOMAIN*:JAVA PROGRAMMING
+
+*DURATION*:8 WEEKS
+
+*MENTOR*:NEELAM SANTOSH
+
 # Multithreaded Chat Web Application
 
 A production-quality, real-time web-based chat application built using a **Java Spring Boot backend** with WebSockets, and a premium, responsive **HTML5/CSS3/JavaScript single-page frontend** featuring glassmorphic designs.
@@ -123,3 +135,10 @@ mvn spring-boot:run
    - Look at your IDE/terminal server stdout logs. You will see an `[OTP DISPATCH MOCK]` box showing the 6-digit code.
    - Enter the code in the reset form with your new password to successfully log in.
 5. In the chatroom, click on another user's name in the online sidebar to instantly send them a private message.
+
+## Output
+<img width="1918" height="962" alt="Image" src="https://github.com/user-attachments/assets/1864f586-430f-407f-ab83-286926223fbb" />
+<img width="1918" height="977" alt="Image" src="https://github.com/user-attachments/assets/0744d69b-8db1-4c69-8558-2bc37521d945" />
+<img width="1918" height="966" alt="Image" src="https://github.com/user-attachments/assets/4da864be-70c5-4561-bf62-382144afae8d" />
+<img width="1918" height="970" alt="Image" src="https://github.com/user-attachments/assets/558dcfc9-8351-43e4-8e2f-3d72664af218" />
+
